@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bot-system"
+version = "0.1.0"
+description = "A simulated System on a bot: a command-driven chat / trading / task bot wrapped with input checks, policy rules, an approval gate for risky actions, health monitoring with safe mode, a kill switch and a tamper-evident audit log. Simulation only."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Joshua Almeida" }]
+requires-python = ">=3.10"
+keywords = ["bot", "chatbot", "approval", "kill-switch", "simulation", "system-on-an-agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+bot-system = "bot_system.cli:main"
+
+[tool.setuptools]
+packages = ["bot_system"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
